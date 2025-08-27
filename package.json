@@ -1,0 +1,53 @@
+{
+  "name": "codelab-ai-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Learning Platform with Secure MCP Server",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "codelab-ai-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev:mcp": "tsx watch src/index.ts",
+    "dev:api": "tsx watch src/api-server.ts",
+    "start:mcp": "node dist/index.js",
+    "start:api": "node dist/api-server.js",
+    "test": "tsx src/test.ts",
+    "test-mock": "tsx src/test-mock.ts",
+    "dev:web": "cd web && npm run dev",
+    "build:web": "cd web && npm run build",
+    "dev:all": "concurrently \"npm run dev:mcp\" \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:platform": "concurrently \"npm run dev:api\" \"npm run dev:web\""
+  },
+  "keywords": [
+    "mcp",
+    "server",
+    "ai",
+    "learning",
+    "education",
+    "coding",
+    "hackathon"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "@types/uuid": "^10.0.0",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@e2b/code-interpreter": "^1.5.1",
+    "@modelcontextprotocol/sdk": "^1.17.1",
+    "bcryptjs": "^2.4.3",
+    "sqlite3": "^5.1.6",
+    "tsx": "^4.20.3",
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
